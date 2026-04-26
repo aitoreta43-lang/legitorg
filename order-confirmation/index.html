@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Order Confirmation - Legit Store</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel='stylesheet' href='../wp-content/themes/fashion-estore/assets/css/fontawesome-allb34e.css' type='text/css' media='all' />
+    <style>
+        body { background-color: #f0f2f5; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        .site-header { background-color: #ffffff !important; border-bottom: 1px solid #dee2e6; }
+        .confirmation-container { max-width: 800px; margin: 120px auto 50px; }
+        .card { border: none; border-radius: 15px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); overflow: hidden; }
+        .card-header-success { background: linear-gradient(135deg, #28a745 0%, #20c997 100%); color: white; padding: 40px 20px; text-align: center; }
+        .success-icon { font-size: 60px; margin-bottom: 15px; }
+        .order-info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; padding: 30px; background: white; }
+        .info-label { color: #6c757d; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 5px; font-weight: bold; }
+        .info-value { color: #212529; font-weight: 600; font-size: 1.05rem; }
+        .shipping-box { padding: 30px; background-color: #f8f9fa; border-top: 1px solid #eee; }
+        .btn-shop { background-color: #0d6efd; border: none; padding: 15px 30px; font-weight: bold; border-radius: 10px; transition: transform 0.2s; }
+        .btn-shop:hover { transform: translateY(-2px); background-color: #0b5ed7; }
+    </style>
+</head>
+<body>
+    <header id="masthead" class="site-header fixed-top shadow-sm">
+        <nav class="navbar navbar-light bg-white">
+            <div class="container justify-content-center">
+                <a class="navbar-brand" href="../index.html">
+                    <img src="../wp-content/uploads/2026/03/store-logo.png" alt="Legit Store" height="40">
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container confirmation-container">
+        <div class="card">
+            <div class="card-header-success">
+                <div class="success-icon"><i class="fas fa-check-circle"></i></div>
+                <h2 class="fw-bold mb-0"><span id="user_name">Customer</span>, Your Order is Placed!</h2>
+                <p class="mt-2 opacity-75">A confirmation email is on its way to you.</p>
+            </div>
+            
+            <div class="order-info-grid">
+                <div>
+                    <div class="info-label">Order Number</div>
+                    <div class="info-value text-primary" id="order_num">LS-000000</div>
+                </div>
+                <div>
+                    <div class="info-label">Order Date</div>
+                    <div class="info-value" id="order_date">--/--/----</div>
+                </div>
+                <div>
+                    <div class="info-label">Order Time</div>
+                    <div class="info-value" id="order_time">--:-- --</div>
+                </div>
+                <div>
+                    <div class="info-label">Payment Method</div>
+                    <div class="info-value">Secure Checkout</div>
+                </div>
+            </div>
+
+            <div class="shipping-box">
+                <div class="info-label mb-2"><i class="fas fa-truck me-2"></i>Shipping Address</div>
+                <div class="info-value fw-normal" id="shipping_address">Loading address...</div>
+            </div>
+
+            <div class="p-4 text-center bg-white">
+                <div class="d-grid gap-3 d-sm-flex justify-content-sm-center">
+                    <a href="../index.html" class="btn btn-shop btn-primary text-white">Continue Shopping</a>
+                    <button onclick="window.print()" class="btn btn-outline-secondary px-4 rounded-3">Print Receipt</button>
+                </div>
+                <p class="mt-4 text-muted small">Need help? Contact our support team at support@legitstore.org</p>
+            </div>
+        </div>
+        <p class="text-center mt-4 text-muted small">Copyright © 2026 legitstore.org All Rights Reserved.</p>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const dataStr = localStorage.getItem('last_order_data');
+            if (dataStr) {
+                const data = JSON.parse(dataStr);
+                document.getElementById('user_name').textContent = data.name;
+                document.getElementById('order_num').textContent = data.orderNum;
+                document.getElementById('order_date').textContent = data.date;
+                document.getElementById('order_time').textContent = data.time;
+                document.getElementById('shipping_address').textContent = data.address;
+            } else {
+                window.location.href = '../index.html';
+            }
+        });
+    </script>
+</body>
+</html>
